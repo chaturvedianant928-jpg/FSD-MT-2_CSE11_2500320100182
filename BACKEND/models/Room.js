@@ -4,24 +4,24 @@ const roomSchema = new mongoose.Schema(
   {
     roomNumber: {
       type: String,
-      required: true,
+      required: [true, "Room number is required"],
       unique: true,
       trim: true,
     },
     roomType: {
       type: String,
-      required: true,
+      required: [true, "Room type is required"],
       enum: ["Single", "Double", "Deluxe"],
     },
     pricePerNight: {
       type: Number,
-      required: true,
-      min: 0,
+      required: [true, "Price per night is required"],
+      min: [0, "Price cannot be negative"],
     },
     capacity: {
       type: Number,
-      required: true,
-      min: 1,
+      required: [true, "Capacity is required"],
+      min: [1, "Capacity must be at least 1"],
     },
     amenities: {
       type: [String],
@@ -33,7 +33,7 @@ const roomSchema = new mongoose.Schema(
       default: "Available",
     },
   },
-  { timestamps: { createdAt: "createdAt", updatedAt: "updatedAt" } }
+  { timestamps: true }
 );
 
 module.exports = mongoose.model("Room", roomSchema);

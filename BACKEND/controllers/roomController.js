@@ -9,7 +9,7 @@ exports.createRoom = async (req, res) => {
   }
 };
 
-exports.getRooms = async (req, res) => {
+exports.getAllRooms = async (req, res) => {
   try {
     const filter = {};
     if (req.query.status) filter.status = req.query.status;
